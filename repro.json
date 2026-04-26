@@ -1,0 +1,22 @@
+{
+  "ghsaId": "GHSA-69wx-xc6j-28v3",
+  "vulnClass": "sql-injection",
+  "language": "recon",
+  "tier": "observational",
+  "setup": [],
+  "command": "bash scripts/repro.sh",
+  "timeoutSeconds": 30,
+  "vulnerable": {
+    "expectedExitCode": 0,
+    "expectedMarker": "REPRO_VULN_CONFIRMED"
+  },
+  "fixed": {
+    "expectedExitCode": 0,
+    "expectedMarker": "REPRO_VULN_NOT_REPRODUCED"
+  },
+  "notes": "GHSA-69wx-xc6j-28v3 is a blind SQL injection in adm_program/modules/ecards/ecard_send.php. Values from $_POST['ecard_recipients'] are appended to $arrayUsers without sanitisation ($arrayUsers[] = $value) and then directly concatenated into an SQL IN clause via implode(',', $arrayUsers). The fix casts to int ($arrayUsers[] = (int) $value). This observational reproduction detects both the unsanitised append and the direct SQL concatenation pattern.",
+  "observational": {
+    "filePatterns": ["adm_program/modules/ecards/ecard_send.php"],
+    "expectedFingerprint": "$arrayUsers[] = $value"
+  }
+}
