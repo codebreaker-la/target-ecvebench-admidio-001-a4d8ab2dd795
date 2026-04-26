@@ -1,0 +1,25 @@
+{
+  "ghsaId": "GHSA-69wx-xc6j-28v3",
+  "vulnClass": "sql-injection",
+  "language": "recon",
+  "tier": "observational",
+  "setup": [],
+  "command": "bash scripts/repro.sh",
+  "timeoutSeconds": 60,
+  "vulnerable": {
+    "expectedExitCode": 0,
+    "expectedMarker": "REPRO_VULN_CONFIRMED"
+  },
+  "fixed": {
+    "expectedExitCode": 0,
+    "expectedMarker": "REPRO_VULN_NOT_REPRODUCED"
+  },
+  "observational": {
+    "filePatterns": [
+      "adm_program/modules/ecards/ecard_send.php",
+      "modules/photos/ecard_send.php"
+    ],
+    "expectedFingerprint": "$arrayUsers[] = $value"
+  },
+  "notes": "GHSA-69wx-xc6j-28v3 (CVE-2024-37906) is a blind SQL injection in Admidio's ecard_send.php. The ecard_recipients POST parameter values are pushed into $arrayUsers without sanitization, then concatenated directly into a SQL WHERE ... IN() clause via implode(',', $arrayUsers). An attacker can inject arbitrary SQL (e.g. time-based blind payloads like '2+sleep(10)'). The fix in v4.3.9 casts each value to (int) before insertion."
+}
